@@ -1,1 +1,32 @@
-Welcome to the heartsim wiki!
+# heartsim
+
+**A 3-D heart electrophysiology and 12-lead ECG simulator for medical education, in Rust.**
+Windows · macOS · Linux · web browser. Educational use only — not a medical device.
+
+heartsim shows electrical activation spreading over a three-dimensional heart while the 12-lead ECG that activation produces
+draws in real time. Learners change the physiology and see the consequences in both views at once; the strip and the colours
+on the heart come from the same simulation step, so they can never disagree.
+
+![The Simulator tab](https://raw.githubusercontent.com/inalto/heartsim/master/docs/images/simulator-sinus.png)
+
+## Start here
+
+| | |
+|---|---|
+| **Try it in the browser** | https://inalto.github.io/heartsim/app/ (no export or file features, slower than the desktop build) |
+| **Install it** | https://github.com/inalto/heartsim/releases/latest — `.deb` / AppImage, `.msi` / setup `.exe`, universal `.dmg`. Unsigned: SmartScreen and Gatekeeper warn before the first run. |
+| **Read the guide** | https://inalto.github.io/heartsim/ — user guide (tour of the window, rhythms, tutorials, quizzes, exports, EP lab, FAQ) and developer guide |
+| **Before teaching with it** | [Known issues](Known-issues): what nobody has run on real hardware yet and the numbers that still need a clinician's check |
+
+## Pages
+
+* [Features](Features) — what each tab does, the simulation tiers, the content that ships
+* [Releases](Releases) — what each version added
+* [Known issues](Known-issues) — limitations and open questions, and how to report a check
+* [Contributing](Contributing) — building, tests, adding a rhythm without code, the rules of the repository
+
+## Licence and origin
+
+Code MIT OR Apache-2.0; shipped assets CC BY / CC0 / OFL only. heartsim is a clean-room implementation written from the
+published literature, inspired by Epicardio Simulation, cardiacrhythmsim.com, ECGSIM and the open-source ECG axis trainer.
+It contains no code, data or assets from any other simulator.
