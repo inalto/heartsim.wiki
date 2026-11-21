@@ -1,27 +1,50 @@
 # Features
 
-The window has eleven tabs. The simulation pages share a rhythm bar (rhythm picker, Restart, Run/Pause, sinus rate, AV block,
-Mobitz II ratio, axis shift, QRS width, speed, the Pacemaker window) and the Export / Import button. The full description is in
+The window has thirteen pages in three groups (Explore, Practise, Learn); on a narrow window the tabs become three group menus. The simulation pages share a rhythm bar (rhythm picker, Restart, Run/Pause, sinus rate, AV block,
+speed, the Pacemaker and Therapy windows, and an Adjust row for sinus rate, AV block, Mobitz II ratio, axis shift and QRS width) and the Export / Import button. The full description is in
 the guide's [tour of the window](https://inalto.github.io/heartsim/user/ui-tour.html).
 
 ## The tabs
 
 | Tab | What it does |
 |---|---|
-| **Simulator** | The 3-D heart coloured by membrane voltage, activation time or APD; layers for chambers, vessels, valve rings and torso; the heart-vector arrow and loop; the frontal-axis circle; one lead on paper or on a monitor sweep with calipers, wave letters and brackets; pause and scrub up to 60 s back; click to stimulate, shift-click to ablate; display filters and artefacts; the Therapy window (defibrillator, drugs), the ischaemia panel and the re-entry presets. |
+| **Simulator** | The 3-D heart coloured by membrane voltage, activation time or APD; layers for chambers, vessels, valve rings and torso; the heart-vector arrow and loop; the frontal-axis circle; one lead on paper or on a monitor sweep with calipers, wave letters and brackets; pause and scrub up to 60 s back; click to stimulate, shift-click to ablate; the heart-sound lane and its listening site (Display popup); display filters and artefacts; the Therapy window (defibrillator, drugs), the ischaemia panel and the re-entry presets. |
 | **12-Lead ECG** | All leads on one time base in 12 × 1, 6 × 2 or clinical 3 × 4 with a rhythm strip; Cabrera order; calipers in every cell; Save PNG. |
 | **Heart Vector** | The cardiac dipole at the cursor and its loop over the last beat, frontal and horizontal planes. |
 | **Axis Trainer** | Drag the axis on the circle and watch the six limb leads; the panel names the axis class and why. |
 | **Axis Quiz** | The axis is hidden; find it from the leads. Guard bands keep the questions fair. |
-| **Electrodes** | Move the ten electrodes on the torso, try preset misplacements, see which leads change; a detector explains the misplacement. |
+| **Electrodes** | Move the ten electrodes on a full human figure (whole body or chest view), limbs included, try preset misplacements, see which leads change; a detector explains the misplacement. |
 | **Rhythm Quiz** | A strip without its name; pick the rhythm among the ones it is confused with; an explanation after every answer. |
 | **Interval Drill** | Measure PR, QRS or QT with the calipers at 50 mm/s; graded against the simulator's own measurement. |
-| **Tutorials** | Ten guided lessons (89 pages) that drive the simulator page by page, and three scripted patient cases with multiple-choice questions. |
+| **Sound Trainer** | Twenty-two single findings (S1 and S2, the splits, S3, S4, clicks, the opening snap, each murmur, the rub) as looping clips with a listen counter, half speed, site and chest piece, breath-hold, and four contrast pairs switched at the same point of the cycle. |
+| **Auscultation Quiz** | A looping clip with the trace and the name hidden: tick what you hear first, then choose the diagnosis; features and diagnoses are scored separately. |
+| **Tutorials** | Twelve guided lessons that drive the simulator page by page, and three scripted patient cases with multiple-choice questions. |
 | **EP Lab** | Catheters, electrograms, programmed stimulation and ablation in five procedures. |
 | **Help** | A one-page summary. |
 
-Settings: language (English, Italian), high-contrast theme, reduced motion, the monitor beep (desktop builds with audio).
+Settings: language (English, Italian), theme (system / light / dark), high contrast, reduced motion, the monitor beep, heart-sound
+volume and sync offset, small-speaker mode, the torso picture's opacity, the update check.
 About: version and the medical disclaimer, also shown once at first run.
+
+## Heart sounds
+
+Synthesised from the same timing-engine events as the ECG, so the sound, the trace and the strip cannot disagree. They are a
+**model, not recordings**, and say so on screen.
+
+* **The lane.** *Heart sounds* in the strip's Display popup draws a phonocardiogram under the strip with S1/S2 labels (A2/P2
+  when split, S3, S4, OS, clicks). S1 follows the QRS and grows louder with a short PR; the S2 split follows the breathing and
+  the order of ventricular activation (wide in RBBB, paradoxical in LBBB and RV pacing, fixed with an atrial septal defect).
+* **Audio.** Desktop (0.17.0) and browser (0.18.0, after the first click). The picture is delayed to stay in step with the
+  sound; slow motion re-synthesises the sounds at their true pitch; a paused strip plays from the cursor.
+* **Extra sounds and murmurs (0.19.0).** S3, S4, summation gallop, ejection and mid-systolic clicks, opening snap, pericardial
+  rub, and the murmurs of aortic stenosis and regurgitation, mitral stenosis, regurgitation and prolapse, tricuspid
+  regurgitation, pulmonary stenosis, ventricular and atrial septal defects and the innocent murmur, in three severities.
+* **Where and how you listen.** Aortic, pulmonic, Erb's point, tricuspid and mitral sites (or an overview mix), chosen in the
+  Display popup or on a chest drawing; bell or diaphragm; the valve rings on the 3-D heart flash with their sounds.
+* **Teaching tools (0.20.0).** The Sound Trainer, the Auscultation Quiz, two tutorials with a sound check, a breath-hold
+  (end-expiration or peak inspiration), a small-speaker mode that shifts low sounds up (labelled as altered), WAV export.
+
+Every loudness, pitch and envelope is a designed value; timings follow the cited literature. See [Known issues](Known-issues).
 
 ## Simulation
 
@@ -36,30 +59,32 @@ never drives the simulation.
 * **Tier 2 — reaction–diffusion.** A phenomenological cell model (Aliev–Panfilov) on a voxel grid for re-entry: the persistent-AF
   preset, the EP lab's flutter circuit and pulmonary-vein isolation. CPU only, not real time on an ordinary laptop.
 
-The anatomy is a procedural pack (spheres and tubes on literature dimensions) with landmarks for the conduction system, the
-valve rings, the pulmonary-vein antrum and the catheter sites; a bake from open meshes is described in `docs/anatomy-pack.md`
-but not yet done.
+The default anatomy pack is baked from open CT-derived meshes (the Rodero et al. 2021 average heart and the KCL torso, both
+CC BY 4.0) with landmarks for the conduction system, the valve planes, the pulmonary-vein antrum and the catheter sites; the
+Torso layer draws a standing human figure.
 
 ## Content
 
-* **69 rhythm scenarios** (`assets/scenarios/*.ron`): sinus variants, SA exit block, sick sinus, every grade of AV block,
+* **84 scenarios** (`assets/scenarios/*.ron`): sinus variants, SA exit block, sick sinus, every grade of AV block,
   bundle-branch and fascicular blocks, rate-dependent block, PACs and PVCs in every pattern, atrial tachycardia, junctional
   rhythms, AVNRT, AVRT, WPW (left and right), flutter 2:1 / 4:1 / variable, AF and pre-excited AF, VT, polymorphic VT, torsades,
   VF coarse and fine, AIVR, pacemaker rhythms and faults, STEMI in every territory, NSTEMI, evolving and old infarcts,
-  pericarditis. Each carries an explanation, a "confused with" list, references and a golden ECG snapshot.
+  pericarditis, and fifteen heart-sound scenarios (gallops and valve lesions, in their own group of the picker and kept out of
+  the ECG quizzes). Each carries an explanation, a "confused with" list, references and a golden ECG snapshot.
 * **Five EP procedures** (`assets/scenarios/ep/`): baseline study, AVNRT with slow-pathway modification, left-lateral accessory
   pathway, typical flutter with a CTI line, AF with pulmonary-vein isolation.
 * **One re-entry preset**: persistent AF on the detailed engine.
-* **Ten tutorials** (basics, normal rhythm, cardiac axis, conduction abnormalities, AV blocks and bradycardias, atrial
-  arrhythmias, SVT, WPW, ventricular arrhythmias, ischaemia and infarction) and **three patient cases**.
+* **Twelve tutorials** (basics, normal rhythm, cardiac axis, conduction abnormalities, AV blocks and bradycardias, atrial
+  arrhythmias, SVT, WPW, ventricular arrhythmias, ischaemia and infarction, heart sounds, murmurs) and **three patient cases**.
 
 ## Exports and command line
 
-12-lead PDF, PNGs, CSV, WFDB record, the scenario file and a share bundle, from the Export window or from `heartsim-cli run`.
+12-lead PDF, PNGs, CSV, WFDB record, the heart sounds as a WAV file, the scenario file and a share bundle, from the Export window or from `heartsim-cli run`.
 The CLI also validates scenarios, tutorials and cases, runs tutorials headless, and exports a case to openCARP (`export-opencarp`,
 `import-vtk`, `validation-report`) for comparison with a scientific solver.
 
 ## Platforms
 
 Native builds for Linux, Windows and macOS (wgpu on Vulkan, DirectX 12 or Metal); a WebAssembly build on WebGPU with a WebGL2
-fallback, published at https://inalto.github.io/heartsim/app/.
+fallback, published at https://inalto.github.io/heartsim/app/. The desktop build checks for a newer release at start and can download
+and start its installer.

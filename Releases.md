@@ -6,6 +6,18 @@ https://inalto.github.io/heartsim/app/ always follows `master`.
 
 | Version | Date | What it added |
 |---|---|---|
+| **0.20.0** | 2026-11-21 | Teaching auscultation: the Sound Trainer (22 findings as looping clips, listen counters, contrast pairs), the Auscultation Quiz (features first, then diagnosis), tutorials 11 *Heart sounds* and 12 *Murmurs* with a sound check, a breath-hold, a small-speaker mode, WAV export of the heart sounds. A candidate list of openly licensed real recordings is written; none ships yet. |
+| **0.19.0** | 2026-11-21 | Extra heart sounds and murmurs: S3, S4, clicks, opening snap, rub and ten valve lesions in three severities, with 15 new scenarios; five listening sites, bell and diaphragm, a chest drawing with clickable sites, valve rings that flash with their sounds. |
+| **0.18.0** | 2026-11-21 | Heart sounds in the browser through Web Audio, started by the first click and compensated for the output latency. |
+| **0.17.0** | 2026-11-21 | Audible heart sounds on desktop: *Play heart sounds*, volume, a sync offset with *Check sync*, slow motion at true pitch, play from the cursor when paused. |
+| **0.16.0** | 2026-11-21 | The heart-sound lane (silent): S1 and S2 from the same engine events as the ECG, with the respiratory and bundle-branch splits. Pages grouped as Explore / Practise / Learn, a one-row rhythm bar with an Adjust row, a Display popup for the strip, and many per-page design fixes. |
+| **0.15.0** | 2026-11-20 | Electrodes can be dropped anywhere on the figure's limbs and every marker is drawn on the skin. |
+| **0.14.0** | 2026-11-20 | Electrodes are dragged on the full human figure; the HeartSim icon on Windows. |
+| **0.13.0** | 2026-11-19 | The Torso layer draws a standing human figure (display only; the ECG is unchanged). |
+| **0.12.0** | 2026-11-10 | A theme button (system / light / dark), light 3-D views, a see-through heart at start, a layout that narrows to phone widths. |
+| **0.11.0** | 2026-11-09 | The 3-D heart draws only the 24 parts of the Rodero et al. 2021 mesh, nothing designed. |
+| **0.10.0** | 2026-11-09 | A torso picture behind the limb leads in the frontal-axis panel. |
+| **0.9.0** | 2026-11-09 | In-app update: download, verify and start this system's installer from the new-release bar. |
 | **0.8.0** | 2026-11-08 | The default anatomy pack is baked from open CT-derived meshes (Rodero 2021 average heart, KCL torso 1, both CC BY 4.0) with the engines re-tuned for it (`cargo xtask bake-anatomy`); the frontal QRS-axis panel is redesigned (coloured class sectors that name themselves on hover, degree pills, a shadowed draggable arrow, Measured-axis and Interpretation cards) and one light/dark palette is applied across the app. Known limitations (V4 QS, organised AF) are on the known-issues page. |
 | **0.7.2** | 2026-11-08 | Patch (0.7.1 was tagged with the same content but its packages failed to build, so it has no release): the installers now ship the `assets/` tree (anatomy pack, rhythms, tutorials, cases) — up to 0.7.0 an installed heartsim showed a placeholder sphere; `heartsim --assets-dir` and a red bar in the app say where the assets were (not) found. The menu is a hamburger at the right with a Theme entry (system / light / dark). |
 | **0.7.0** | 2026-11-07 | The 3-D view opens on a right anterior oblique so the tilted heart reads as a heart; the row of tabs becomes a one-line menu bar (Menu with the pages and their shortcuts, Export / Import, Settings, About) with the version in view; an update check at start that names a newer GitHub release with a link (off in Settings, never downloads). |
