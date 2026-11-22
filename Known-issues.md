@@ -4,7 +4,7 @@ The full, maintained list is the guide page **Known limitations and open questio
 https://inalto.github.io/heartsim/known-issues.html (source:
 [docs/book/src/known-issues.md](https://github.com/inalto/heartsim/blob/master/docs/book/src/known-issues.md)).
 
-In short, as of 0.20.0:
+In short, as of 0.21.0:
 
 * **Nobody has run heartsim on a real screen.** Every test and screenshot was made headless under software rendering on a
   server without a display; Windows and macOS were exercised only by GitHub's runners. The browser version has not been opened
@@ -13,8 +13,7 @@ In short, as of 0.20.0:
   default sync offset, the browser's click-to-start behaviour, the small-speaker mode and the sound-check tones were verified
   only as numbers. No clinician has listened to a scenario. Every loudness, pitch, envelope, site gain and chest-piece curve
   is a designed value; a few timing rules (mitral regurgitation running through A2, the silent gap after S1 in severe aortic
-  stenosis) could not be confirmed on a primary source. No real recordings ship: a candidate list of openly licensed clips
-  awaits approval.
+  stenosis) could not be confirmed on a primary source. The seven real recordings were trimmed by waveform, not by ear, so a loop may click at its joint.
 * **Several physiology numbers were cited from memory** or chosen so the strips meet textbook criteria: the EP lab's lesion
   time constant and temperature threshold, the AH/HV and ERP ranges, PPI − TCL limits, the torsades twist length, flutter and
   AF rates, Q- and T-wave teaching amplitudes. The tutorials contain clinical statements (pacing indications, AF cardioversion

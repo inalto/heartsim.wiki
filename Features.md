@@ -16,7 +16,7 @@ the guide's [tour of the window](https://inalto.github.io/heartsim/user/ui-tour.
 | **Electrodes** | Move the ten electrodes on a full human figure (whole body or chest view), limbs included, try preset misplacements, see which leads change; a detector explains the misplacement. |
 | **Rhythm Quiz** | A strip without its name; pick the rhythm among the ones it is confused with; an explanation after every answer. |
 | **Interval Drill** | Measure PR, QRS or QT with the calipers at 50 mm/s; graded against the simulator's own measurement. |
-| **Sound Trainer** | Twenty-two single findings (S1 and S2, the splits, S3, S4, clicks, the opening snap, each murmur, the rub) as looping clips with a listen counter, half speed, site and chest piece, breath-hold, and four contrast pairs switched at the same point of the cycle. |
+| **Sound Trainer** | Twenty-two single findings (S1 and S2, the splits, S3, S4, clicks, the opening snap, each murmur, the rub) as looping clips with a listen counter, half speed, site and chest piece, breath-hold, and four contrast pairs switched at the same point of the cycle. Six findings also have a real recording (CC0 / CC BY 2.0, credited on screen). |
 | **Auscultation Quiz** | A looping clip with the trace and the name hidden: tick what you hear first, then choose the diagnosis; features and diagnoses are scored separately. |
 | **Tutorials** | Twelve guided lessons that drive the simulator page by page, and three scripted patient cases with multiple-choice questions. |
 | **EP Lab** | Catheters, electrograms, programmed stimulation and ablation in five procedures. |
@@ -29,7 +29,7 @@ About: version and the medical disclaimer, also shown once at first run.
 ## Heart sounds
 
 Synthesised from the same timing-engine events as the ECG, so the sound, the trace and the strip cannot disagree. They are a
-**model, not recordings**, and say so on screen.
+**model, not recordings**, and say so on screen; since 0.21.0 the Sound Trainer also offers seven short real recordings beside it.
 
 * **The lane.** *Heart sounds* in the strip's Display popup draws a phonocardiogram under the strip with S1/S2 labels (A2/P2
   when split, S3, S4, OS, clicks). S1 follows the QRS and grows louder with a short PR; the S2 split follows the breathing and

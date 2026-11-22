@@ -6,7 +6,8 @@ https://inalto.github.io/heartsim/app/ always follows `master`.
 
 | Version | Date | What it added |
 |---|---|---|
-| **0.20.0** | 2026-11-21 | Teaching auscultation: the Sound Trainer (22 findings as looping clips, listen counters, contrast pairs), the Auscultation Quiz (features first, then diagnosis), tutorials 11 *Heart sounds* and 12 *Murmurs* with a sound check, a breath-hold, a small-speaker mode, WAV export of the heart sounds. A candidate list of openly licensed real recordings is written; none ships yet. |
+| **0.21.0** | 2026-11-22 | Real reference recordings in the Sound Trainer: normal heart sounds (James Heilman, CC0) and six paediatric clips from Kudriavtsev, Polyshchuk and Roy 2007 (CC BY 2.0): innocent murmur, mitral valve prolapse, aortic stenosis, pulmonary stenosis, ventricular septal defect. A *Real recording* button beside the finding, with the credit on screen. |
+| **0.20.0** | 2026-11-21 | Teaching auscultation: the Sound Trainer (22 findings as looping clips, listen counters, contrast pairs), the Auscultation Quiz (features first, then diagnosis), tutorials 11 *Heart sounds* and 12 *Murmurs* with a sound check, a breath-hold, a small-speaker mode, WAV export of the heart sounds.  |
 | **0.19.0** | 2026-11-21 | Extra heart sounds and murmurs: S3, S4, clicks, opening snap, rub and ten valve lesions in three severities, with 15 new scenarios; five listening sites, bell and diaphragm, a chest drawing with clickable sites, valve rings that flash with their sounds. |
 | **0.18.0** | 2026-11-21 | Heart sounds in the browser through Web Audio, started by the first click and compensated for the output latency. |
 | **0.17.0** | 2026-11-21 | Audible heart sounds on desktop: *Play heart sounds*, volume, a sync offset with *Check sync*, slow motion at true pitch, play from the cursor when paused. |
