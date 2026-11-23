@@ -1,6 +1,6 @@
 # Features
 
-The window has thirteen pages in three groups (Explore, Practise, Learn); on a narrow window the tabs become three group menus. The simulation pages share a rhythm bar (rhythm picker, Restart, Run/Pause, sinus rate, AV block,
+The window has fourteen pages in four groups (Explore, Practise, Learn, Tools); on a narrow window the tabs become four group menus. The simulation pages share a rhythm bar (rhythm picker, Restart, Run/Pause, sinus rate, AV block,
 speed, the Pacemaker and Therapy windows, and an Adjust row for sinus rate, AV block, Mobitz II ratio, axis shift and QRS width) and the Export / Import button. The full description is in
 the guide's [tour of the window](https://inalto.github.io/heartsim/user/ui-tour.html).
 
@@ -8,7 +8,7 @@ the guide's [tour of the window](https://inalto.github.io/heartsim/user/ui-tour.
 
 | Tab | What it does |
 |---|---|
-| **Simulator** | The 3-D heart coloured by membrane voltage, activation time or APD; layers for chambers, vessels, valve rings and torso; the heart-vector arrow and loop; the frontal-axis circle; one lead on paper or on a monitor sweep with calipers, wave letters and brackets; pause and scrub up to 60 s back; click to stimulate, shift-click to ablate; the heart-sound lane and its listening site (Display popup); display filters and artefacts; the Therapy window (defibrillator, drugs), the ischaemia panel and the re-entry presets. |
+| **Simulator** | The 3-D heart, beating (wall motion with an LVEF, volume, MAPSE and TAPSE read-out; since 0.23.0) and coloured by membrane voltage, activation time or APD; layers for chambers, vessels, valve rings and torso; the heart-vector arrow and loop; the frontal-axis circle; one lead on paper or on a monitor sweep with calipers, wave letters and brackets; pause and scrub up to 60 s back; click to stimulate, shift-click to ablate; the heart-sound lane and its listening site (Display popup); display filters and artefacts; the Therapy window (defibrillator, drugs), the ischaemia panel and the re-entry presets. |
 | **12-Lead ECG** | All leads on one time base in 12 × 1, 6 × 2 or clinical 3 × 4 with a rhythm strip; Cabrera order; calipers in every cell; Save PNG. |
 | **Heart Vector** | The cardiac dipole at the cursor and its loop over the last beat, frontal and horizontal planes. |
 | **Axis Trainer** | Drag the axis on the circle and watch the six limb leads; the panel names the axis class and why. |
@@ -20,6 +20,7 @@ the guide's [tour of the window](https://inalto.github.io/heartsim/user/ui-tour.
 | **Auscultation Quiz** | A looping clip with the trace and the name hidden: tick what you hear first, then choose the diagnosis; features and diagnoses are scored separately. |
 | **Tutorials** | Twelve guided lessons that drive the simulator page by page, and three scripted patient cases with multiple-choice questions. |
 | **EP Lab** | Catheters, electrograms, programmed stimulation and ablation in five procedures. |
+| **Echo calculators** | Tools group (0.22.0). A searchable catalogue of 74 calculators and guideline decision tools for adult transthoracic echocardiography and ultrasound physics. Inputs with units and plausible ranges, the live result, the formula with the numbers substituted, the criterion each finding meets, the reference with table and page, a worked example, and a badge: *verified* (49) or *formula only* (25). Typed values are never stored. |
 | **Help** | A one-page summary. |
 
 Settings: language (English, Italian), theme (system / light / dark), high contrast, reduced motion, the monitor beep, heart-sound
@@ -45,6 +46,22 @@ Synthesised from the same timing-engine events as the ECG, so the sound, the tra
   (end-expiration or peak inspiration), a small-speaker mode that shifts low sounds up (labelled as altered), WAV export.
 
 Every loudness, pitch and envelope is a designed value; timings follow the cited literature. See [Known issues](Known-issues).
+
+## The beating heart (0.23.0)
+
+The walls of the 3-D heart move, timed by the same events as the ECG, the colours and the sounds. Each region shortens after
+its own activation for about as long as its action potential; the valve times that place the heart sounds bound ejection and
+filling. It is a **kinematic model of wall motion, not electromechanics**: no pressure, no flow, no Doppler, and no clinician
+has compared it with a real echocardiogram.
+
+* **What it shows.** Sinus rhythm: the base descending toward the apex, the walls thickening, the left ventricle twisting.
+  LBBB: a small septal flash. An early premature beat: no ejection, and a stronger beat after the pause. AF: no atrial kick
+  and an ejection fraction that changes from beat to beat. Complete AV block: the atria on their own clock. Ischaemia: the
+  territory moves less and the LVEF falls. VF and asystole: no organised motion.
+* **Controls.** A *Wall motion* switch (on by default, off with reduced motion), an *Exaggeration* slider (0.5× to 1.5×) and a
+  read-out card with LVEF, LV end-diastolic and end-systolic volume, MAPSE and TAPSE, each labelled *model*.
+* **What comes later.** Valve leaflets, a probe on the figure and the ultrasound image are the next phases of the echo
+  simulator. Guide page: [The beating heart](https://inalto.github.io/heartsim/user/wall-motion.html).
 
 ## Simulation
 
@@ -80,7 +97,7 @@ Torso layer draws a standing human figure.
 ## Exports and command line
 
 12-lead PDF, PNGs, CSV, WFDB record, the heart sounds as a WAV file, the scenario file and a share bundle, from the Export window or from `heartsim-cli run`.
-The CLI also validates scenarios, tutorials and cases, runs tutorials headless, and exports a case to openCARP (`export-opencarp`,
+The CLI also validates scenarios, tutorials and cases, runs tutorials headless, computes any echo calculator (`calc list`, `calc <id> input=value …`), and exports a case to openCARP (`export-opencarp`,
 `import-vtk`, `validation-report`) for comparison with a scientific solver.
 
 ## Platforms

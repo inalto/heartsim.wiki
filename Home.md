@@ -7,7 +7,9 @@ heartsim shows electrical activation spreading over a three-dimensional heart wh
 draws in real time. Learners change the physiology and see the consequences in both views at once; the strip and the colours
 on the heart come from the same simulation step, so they can never disagree. Since 0.16.0 the same beats also produce
 **heart sounds**: a phonocardiogram under the strip that can be heard, with gallops, clicks, murmurs, five listening sites, and
-a trainer, a quiz and two tutorials for auscultation.
+a trainer, a quiz and two tutorials for auscultation. Since 0.22.0 a **Tools** group holds 74 echocardiography calculators
+and guideline decision tools, and since 0.23.0 the 3-D heart **beats**: its walls move on the same timing as the strip and the
+sounds (a model of wall motion, the first phase of an echo simulator).
 
 ![The Simulator tab](https://raw.githubusercontent.com/inalto/heartsim/master/docs/images/simulator-sinus.png)
 
