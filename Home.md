@@ -9,7 +9,9 @@ on the heart come from the same simulation step, so they can never disagree. Sin
 **heart sounds**: a phonocardiogram under the strip that can be heard, with gallops, clicks, murmurs, five listening sites, and
 a trainer, a quiz and two tutorials for auscultation. Since 0.22.0 a **Tools** group holds 74 echocardiography calculators
 and guideline decision tools, and since 0.23.0 the 3-D heart **beats**: its walls move on the same timing as the strip and the
-sounds (a model of wall motion, the first phase of an echo simulator).
+sounds (a model of wall motion, the first phase of an echo simulator). Since 0.24.0 an **Echo** page puts a probe on the
+chest and shows a simulated ultrasound image of that beating heart, with the standard views, M-mode, tissue Doppler and
+calipers (a teaching model: no blood Doppler, and not reviewed by a clinician).
 
 ![The Simulator tab](https://raw.githubusercontent.com/inalto/heartsim/master/docs/images/simulator-sinus.png)
 

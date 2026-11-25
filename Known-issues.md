@@ -4,7 +4,7 @@ The full, maintained list is the guide page **Known limitations and open questio
 https://inalto.github.io/heartsim/known-issues.html (source:
 [docs/book/src/known-issues.md](https://github.com/inalto/heartsim/blob/master/docs/book/src/known-issues.md)).
 
-In short, as of 0.23.0:
+In short, as of 0.24.0:
 
 * **Nobody has run heartsim on a real screen.** Every test and screenshot was made headless under software rendering on a
   server without a display; Windows and macOS were exercised only by GitHub's runners. The browser version has not been opened
@@ -19,6 +19,12 @@ In short, as of 0.23.0:
   are no valve leaflets, no pressure or flow, no right-ventricular volume and no enlarged or thickened chambers. One small fold
   of the right-ventricular surface can appear briefly in LBBB, and thin walls can slip a few millimetres against their
   neighbours. One evaluation costs about 18 ms on one core of the build server; its cost in the browser has not been measured.
+* **No clinician or sonographer has reviewed the echo simulator.** The image, the standard views and their scores, and the
+  measurement conventions follow the ASE 2019 guideline as the authors read it. The speckle, the leaflets, the papillary
+  muscles and the band round the Doppler curve are designed. The model's own values are low for a clinical reader (fractional
+  shortening about 20 %, tricuspid S' 8.6 cm/s). There is no blood Doppler. On the build server the M-mode trace cannot keep
+  real time (one column costs about 34 ms against a 25 ms step); *Settings → Faster M-mode trace* halves its cost, and faster
+  hardware and the browser have not been measured. Narrow windows (below 700 px) were checked on screenshots only.
 * **No clinician has reviewed the echo calculators.** 49 of 74 were checked against the primary guideline or paper during the
   work; the other 25 show the arithmetic only, without grading. They are a study aid, not a clinical tool.
 * **Several physiology numbers were cited from memory** or chosen so the strips meet textbook criteria: the EP lab's lesion

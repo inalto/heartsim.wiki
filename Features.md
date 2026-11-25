@@ -1,6 +1,6 @@
 # Features
 
-The window has fourteen pages in four groups (Explore, Practise, Learn, Tools); on a narrow window the tabs become four group menus. The simulation pages share a rhythm bar (rhythm picker, Restart, Run/Pause, sinus rate, AV block,
+The window has fifteen pages in four groups (Explore, Practise, Learn, Tools); on a narrow window the tabs become four group menus. The simulation pages share a rhythm bar (rhythm picker, Restart, Run/Pause, sinus rate, AV block,
 speed, the Pacemaker and Therapy windows, and an Adjust row for sinus rate, AV block, Mobitz II ratio, axis shift and QRS width) and the Export / Import button. The full description is in
 the guide's [tour of the window](https://inalto.github.io/heartsim/user/ui-tour.html).
 
@@ -10,6 +10,7 @@ the guide's [tour of the window](https://inalto.github.io/heartsim/user/ui-tour.
 |---|---|
 | **Simulator** | The 3-D heart, beating (wall motion with an LVEF, volume, MAPSE and TAPSE read-out; since 0.23.0) and coloured by membrane voltage, activation time or APD; layers for chambers, vessels, valve rings and torso; the heart-vector arrow and loop; the frontal-axis circle; one lead on paper or on a monitor sweep with calipers, wave letters and brackets; pause and scrub up to 60 s back; click to stimulate, shift-click to ablate; the heart-sound lane and its listening site (Display popup); display filters and artefacts; the Therapy window (defibrillator, drugs), the ischaemia panel and the re-entry presets. |
 | **12-Lead ECG** | All leads on one time base in 12 × 1, 6 × 2 or clinical 3 × 4 with a rhythm strip; Cabrera order; calipers in every cell; Save PNG. |
+| **Echo** | Since 0.24.0. A transthoracic probe on the figure, a simulated ultrasound sector or an anatomical cross-section of the beating heart, the standard views with a score and a self-test, M-mode, tissue Doppler and calipers. See [below](#the-echo-simulator-0240). |
 | **Heart Vector** | The cardiac dipole at the cursor and its loop over the last beat, frontal and horizontal planes. |
 | **Axis Trainer** | Drag the axis on the circle and watch the six limb leads; the panel names the axis class and why. |
 | **Axis Quiz** | The axis is hidden; find it from the leads. Guard bands keep the questions fair. |
@@ -18,7 +19,7 @@ the guide's [tour of the window](https://inalto.github.io/heartsim/user/ui-tour.
 | **Interval Drill** | Measure PR, QRS or QT with the calipers at 50 mm/s; graded against the simulator's own measurement. |
 | **Sound Trainer** | Twenty-two single findings (S1 and S2, the splits, S3, S4, clicks, the opening snap, each murmur, the rub) as looping clips with a listen counter, half speed, site and chest piece, breath-hold, and four contrast pairs switched at the same point of the cycle. Six findings also have a real recording (CC0 / CC BY 2.0, credited on screen). |
 | **Auscultation Quiz** | A looping clip with the trace and the name hidden: tick what you hear first, then choose the diagnosis; features and diagnoses are scored separately. |
-| **Tutorials** | Twelve guided lessons that drive the simulator page by page, and three scripted patient cases with multiple-choice questions. |
+| **Tutorials** | Thirteen guided lessons that drive the simulator page by page, and three scripted patient cases with multiple-choice questions. |
 | **EP Lab** | Catheters, electrograms, programmed stimulation and ablation in five procedures. |
 | **Echo calculators** | Tools group (0.22.0). A searchable catalogue of 74 calculators and guideline decision tools for adult transthoracic echocardiography and ultrasound physics. Inputs with units and plausible ranges, the live result, the formula with the numbers substituted, the criterion each finding meets, the reference with table and page, a worked example, and a badge: *verified* (49) or *formula only* (25). Typed values are never stored. |
 | **Help** | A one-page summary. |
@@ -60,8 +61,29 @@ has compared it with a real echocardiogram.
   territory moves less and the LVEF falls. VF and asystole: no organised motion.
 * **Controls.** A *Wall motion* switch (on by default, off with reduced motion), an *Exaggeration* slider (0.5× to 1.5×) and a
   read-out card with LVEF, LV end-diastolic and end-systolic volume, MAPSE and TAPSE, each labelled *model*.
-* **What comes later.** Valve leaflets, a probe on the figure and the ultrasound image are the next phases of the echo
-  simulator. Guide page: [The beating heart](https://inalto.github.io/heartsim/user/wall-motion.html).
+* Guide page: [The beating heart](https://inalto.github.io/heartsim/user/wall-motion.html).
+
+## The echo simulator (0.24.0)
+
+The **Echo** page images the beating heart with a transthoracic probe. Everything on it is derived from the model's own
+anatomy and motion; nothing comes from a recording or an echo dataset. It teaches where to put the probe and how to measure,
+on a model: **no clinician or sonographer has reviewed it**.
+
+* **Probe.** Four windows (parasternal, apical, subcostal, suprasternal); slide, tilt, rock and rotate by drag, handles,
+  sliders or keys; depth and sector width. The sector is drawn in the 3-D heart, and "No contact" shows where the beam misses
+  the skin.
+* **Image.** A simulated ultrasound sector (attenuation, reflection at tissue boundaries, shadowing behind rib and lung,
+  speckle that moves with the tissue), a coloured anatomical cross-section with a legend, or both. Designed valve leaflets and
+  papillary muscles open and close on the engine's valve times.
+* **Views.** Fifteen standard views, each with a geometric score of how close the probe is, hints, a checklist, a self-test
+  and tutorial 13, *Echo: the standard views*.
+* **Measure.** M-mode on a cursor line with the ECG lead on the same clock; tissue Doppler at the septal and lateral mitral
+  and the lateral tricuspid annulus, angle shown and not corrected; calipers for distance, area, depth, time, slope and
+  velocity. A named measurement is compared with the model's own value and can be sent to the echo calculators.
+* **Not there, on purpose.** No blood Doppler of any kind (the model has no flow), no angle correction, no strain, no report.
+* Guide pages: [The Echo page](https://inalto.github.io/heartsim/user/echo.html),
+  [Standard views](https://inalto.github.io/heartsim/user/echo-views.html),
+  [Measuring on the echo](https://inalto.github.io/heartsim/user/echo-measuring.html).
 
 ## Simulation
 
