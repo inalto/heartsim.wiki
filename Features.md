@@ -63,6 +63,18 @@ has compared it with a real echocardiogram.
   read-out card with LVEF, LV end-diastolic and end-systolic volume, MAPSE and TAPSE, each labelled *model*.
 * Guide page: [The beating heart](https://inalto.github.io/heartsim/user/wall-motion.html).
 
+### The tricuspid valve layer (0.25.0)
+
+*Anatomy and camera → Tricuspid valve* (off by default, saved with the preferences) shows a tricuspid valve with three
+leaflets and their chordae. It is the healthy valve of Texas TriValve 1.1 (Mathur et al., *Engineering with Computers* 2022,
+doi:10.1007/s00366-022-01659-w, CC BY 4.0), scaled and warped onto this heart's tricuspid annulus.
+
+* It replaces the flat tricuspid disc, follows the wall motion, and opens and shuts on the same valve timing as the heart
+  sounds. It is easiest to see with the right ventricle or atrium cut or translucent.
+* The Echo page's tricuspid leaflets are the same mesh. The mitral, aortic and pulmonary valves have no leaflets in 3-D.
+* It is **one donor's valve fitted to another heart**, moved through seven shapes of a simulated load sequence, not a timed
+  recording. No clinician has reviewed it.
+
 ## The echo simulator (0.24.0)
 
 The **Echo** page images the beating heart with a transthoracic probe. Everything on it is derived from the model's own
