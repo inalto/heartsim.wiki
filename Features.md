@@ -71,9 +71,31 @@ doi:10.1007/s00366-022-01659-w, CC BY 4.0), scaled and warped onto this heart's 
 
 * It replaces the flat tricuspid disc, follows the wall motion, and opens and shuts on the same valve timing as the heart
   sounds. It is easiest to see with the right ventricle or atrium cut or translucent.
-* The Echo page's tricuspid leaflets are the same mesh. The mitral, aortic and pulmonary valves have no leaflets in 3-D.
+* The Echo page's tricuspid leaflets are the same mesh. The mitral, aortic and pulmonary valves have designed leaflets since
+  0.26.0 (below).
 * It is **one donor's valve fitted to another heart**, moved through seven shapes of a simulated load sequence, not a timed
   recording. No clinician has reviewed it.
+
+### The mitral, aortic and pulmonary valve layers (0.26.0)
+
+*Anatomy and camera → Mitral valve*, *Aortic valve* and *Pulmonary valve* (off by default, saved with the preferences) show
+leaflets for the other three valves. They are **designed shapes**: heartsim generates each one by rule, from published
+dimensions, on this heart's own valve rings. They are not a person's anatomy, not taken from any model or image, and no
+clinician has reviewed them. No lesion is implied.
+
+* **Mitral.** An anterior leaflet and a posterior leaflet with three scallops, two commissures and twelve chordae to the two
+  papillary muscle sites (lengths from Tarkiainen 2016, scallops and commissures from Ranganathan 1970). The shut leaflets
+  are designed to overlap by 8 mm; on this heart's ring they reach about 5.7 mm at their centres. The valve shuts with no gap.
+* **Aortic.** Three cusps (non-coronary, left coronary, right coronary; named from the neighbouring chambers, because the
+  heart has no coronary openings). Heights from Izawa 2021, Ishida 2026 and De Kerchove 2018.
+* **Pulmonary.** Three cusps named by position (posterior, left anterior, right anterior; Lis 2023).
+* Each replaces its flat disc, follows the wall motion, and opens and shuts on the same valve timing as the heart sounds.
+  The Echo page images the same leaflets.
+* The **pulmonary trunk is 20 mm longer** than the dataset's stub, as a designed straight tube, so the pulmonary cusps have
+  room. It is the only designed part of the heart's drawn walls.
+* Every source and every designed value is in
+  [the research note](https://github.com/inalto/heartsim/blob/master/docs/research/designed-valve-leaflets.md). Guide page:
+  [The beating heart](https://inalto.github.io/heartsim/user/wall-motion.html).
 
 ## The echo simulator (0.24.0)
 

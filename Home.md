@@ -12,7 +12,9 @@ and guideline decision tools, and since 0.23.0 the 3-D heart **beats**: its wall
 sounds (a model of wall motion, the first phase of an echo simulator). Since 0.24.0 an **Echo** page puts a probe on the
 chest and shows a simulated ultrasound image of that beating heart, with the standard views, M-mode, tissue Doppler and
 calipers (a teaching model: no blood Doppler, and not reviewed by a clinician). Since 0.25.0 the 3-D heart can show a
-**tricuspid valve** with leaflets and chordae: one open donor valve fitted to this heart, not reviewed by a clinician.
+**tricuspid valve** with leaflets and chordae: one open donor valve fitted to this heart, not reviewed by a clinician. Since
+0.26.0 it can also show **mitral, aortic and pulmonary valves**: designed shapes, made by rule from published dimensions,
+not a person's anatomy and not reviewed by a clinician.
 
 ![The Simulator tab](https://raw.githubusercontent.com/inalto/heartsim/master/docs/images/simulator-sinus.png)
 
